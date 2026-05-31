@@ -1,0 +1,9 @@
+services:
+  youtube-transcript-api:
+    build: .
+    ports:
+      - "6000:6000"
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
+    restart: unless-stopped

@@ -91,6 +91,31 @@ pip install youtube-transcript-api
 
 You can either integrate this module [into an existing application](#api) or just use it via a [CLI](#cli).
 
+## Docker API wrapper
+
+If you want a simple HTTP service that accepts full YouTube URLs and serves transcripts on **port 6000**, use the included wrapper:
+
+```bash
+docker compose up --build
+```
+
+Then call:
+
+```bash
+curl "http://localhost:6000/transcript?url=https://www.youtube.com/watch?v=VIDEO_ID&format=clean"
+```
+
+Use `format=text` for line-preserving plain text, or `format=clean` for a single copy-friendly block.
+
+Supported URL shapes include:
+
+- `https://www.youtube.com/watch?v=VIDEO_ID`
+- `https://youtu.be/VIDEO_ID`
+- `https://www.youtube.com/shorts/VIDEO_ID`
+- `https://www.youtube.com/embed/VIDEO_ID`
+
+The wrapper also accepts a raw `video_id` if you already have it.
+
 ## API
 
 The easiest way to get a transcript for a given video is to execute:
